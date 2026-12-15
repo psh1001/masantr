@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+<title>노선 시간표 | 마산버스터미널</title>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="visitor.css"><script src="operations.js"></script><script defer src="visitor.js"></script></head>
+<body><div style="background:#fff1c2;color:#473400;text-align:center;padding:8px;font: bold 14px/1.5 sans-serif">테스트 페이지입니다. 실제 운행 정보는 터미널에 확인해 주세요.</div>
+<header><a class="brand" href="index.html">마산버스터미널</a><nav><a id="return" href="terminal.html">← 행선지 다시 찾기</a></nav><button type="button" class="text-size" aria-pressed="false">큰 글씨</button></header>
+<main><p id="missing" hidden>이 주소에 해당하는 노선을 찾을 수 없습니다. 위의 ‘행선지 다시 찾기’에서 도착지를 선택해 주세요.</p>
+<section id="result" hidden tabindex="-1"><div class="result-head"><div><small id="result-origin"></small><h1 id="result-title"></h1></div></div>
+ <p id="service-notice">이용 날짜의 운행 여부와 잔여석은 예매처 또는 터미널에서 확인해 주세요.</p>
+ <div id="alternatives" hidden></div>
+ <a class="book" id="ticket" data-contact="ticket" href="https://txbus.t-money.co.kr/" target="_blank" rel="noopener" title="외부 사이트에서 새 창으로 열기">티머니에서 예매하기 ↗</a><small class="booking-help">새 창에서 출발지·도착지·날짜를 선택해 주세요.</small>
+ <div class="table-wrap" id="times" tabindex="0" aria-label="출발 시간표"></div>
+ <details><summary>노선 요금 보기</summary><div class="table-wrap" id="fares" tabindex="0" aria-label="요금표"></div></details>
+ <details id="full-schedule" hidden>
+   <summary>이 노선 전체 시간표 보기</summary>
+   <p>경유지 선택과 관계없이 이 노선의 모든 출발편을 표시합니다. 요일과 경유지를 확인해 주세요.</p>
+   <div class="reference-scroll" tabindex="0" id="full-times" aria-label="노선 전체 시간표"></div>
+ </details>
+ <button id="copy-route" type="button">시간표 링크 복사</button>
+ <span id="copy-status" role="status"></span><input id="share-url" aria-label="복사할 시간표 링크" readonly hidden>
+ </section>
+</main><footer>© 2026 ㈜마산버스터미널　 ·　<a data-contact="operator" href="mailto:trman88@naver.com">운영사 문의</a>　 ·　<a href="index.html">터미널 선택</a></footer>
+<script src="routes.js"></script><script src="route-list.js"></script><script src="schedule-data.js"></script><script src="timetable.js"></script></body></html>
