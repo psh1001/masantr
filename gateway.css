@@ -110,3 +110,29 @@ header a { display: flex; align-items: center; min-height: 44px; flex-wrap: wrap
   h2 span { font-size: clamp(1rem, 5vw, 1.25rem); }
   .destinations { font-size: .91rem; }
 }
+
+/* 모바일 출발지 카드 */
+@media(max-width:650px) {
+  .gateway-actions {gap:12px;margin-bottom:10px}
+  .intro {padding:8px 0 12px}
+  .terminal {
+    position:relative;padding:14px;min-height:0;background:#fffdf7;
+    border-color:#aaaf99
+  }
+  .terminal + .terminal {margin-top:10px}
+  .terminal > div {width:100%}
+  .terminal h2 {
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;
+    padding-right:32px;margin-bottom:10px;font-size:1.45rem
+  }
+  .terminal h2 span {
+    font:500 1rem/1.45 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    letter-spacing:-.04em;margin:0
+  }
+  .terminal .arrow {position:absolute;right:14px;top:14px;line-height:1;font-size:1.6rem}
+  .destination-label {border-top:1px solid #a9ad9666;padding-top:8px;font-size:.82rem;line-height:1.4}
+  .destinations {gap:1px 6px;line-height:1.55;letter-spacing:-.02em}
+  .destinations li:not(:last-child)::after {margin-inline-start:6px}
+  .terminal:is(:hover,:focus-visible) .destination-label {color:inherit}
+  main.wrap {padding-bottom:16px}
+}

@@ -438,7 +438,17 @@ function showTripSummary(item, stop) {
   else dl.classList.add('no-duration');
   const fares = [...byId('fares').querySelectorAll('tr.selected-fare')];
   const price = metric('성인 요금',adultFareLines(item,destination,fares));
-  if (price.textContent.includes('\n')) price.classList.add('grades');
+  if (price.textContent.includes('\n')) {
+    price.classList.add('grades');
+    const lines = price.textContent.split('\n');
+    price.replaceChildren();
+    for (const line of lines) {
+      const grade = document.createElement('span');
+      grade.textContent = line;
+      if (price.childNodes.length) price.append('\n');
+      price.append(grade);
+    }
+  }
   note.textContent = '자료 확인일 '+(routeChecked[id] || scheduleChecked)+' · 한국 시각 기준 예정표입니다. 실제 운행 여부는 예매처에서 확인하세요.';
   if (item.serviceGrades) note.textContent += ' 상단 요금은 게시된 운행 등급 기준입니다.';
   if (!stop && id==='tongyung-geoje') note.textContent += ' 고현 종착편은 위 요약에서 제외했습니다.';

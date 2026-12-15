@@ -41,8 +41,10 @@ header nav {margin-left:auto}
 #shop-groups a {color:var(--olive);padding:8px 0}
 #shop-groups .selected-shop {background:#e7ebd9;outline:2px solid var(--olive);outline-offset:-2px}
 @media(max-width:540px){
-  #shop-groups strong {flex-basis:100%}
-  #shop-groups li {padding:12px 6px}
+  #shop-groups strong {flex:1 1 auto}
+  #shop-groups li {gap:2px 12px;padding:10px 3px;min-height:48px}
+  #shop-groups span {font-size:.89rem}
+  #shop-groups h2 {margin-top:22px;font-size:1.2rem}
   #shop-count {font-size:.84rem}
 }
 #carrier-message:empty {display:none}
@@ -146,7 +148,7 @@ header nav {margin-left:auto}
   #times .route-row td p {margin:4px 0}
   #result .trip-summary h2 {font-size:1.1rem;line-height:1.6}
   #result .trip-summary dt {font-size:.94rem}
-  #result h1 {font-size:clamp(1.85rem,6vw,2.7rem);line-height:1.3;margin-bottom:14px}
+  #result h1 {font-size:clamp(1.75rem,6vw,2.7rem);line-height:1.3;margin:3px 0 0}
   #result p,nav a,.regions button,.store-actions a,.store-actions #motion {font-size:1rem}
   #options a {padding:9px 12px}
   #result .book,#copy-route {width:100%;margin:0 0 10px;text-align:center}
@@ -165,10 +167,26 @@ header nav {margin-left:auto}
   header.wrap {gap:6px;min-height:68px}
   .wrap .text-size {padding:5px 8px;font-size:.86rem}
   .wrap h1 {font-size:1.12rem}
-  .wrap .destinations {font-size:1rem}
-  .trip-summary dl {grid-template-columns:1fr 1fr;padding:12px;gap:12px}
-  .trip-summary dd {margin-top:3px}
-  .trip-summary dd:has(br),.trip-summary dl>div:has(.grades) {grid-column:1/-1}
+  .wrap .destinations {font-size:.94rem}
+  .trip-summary dl {grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 12px;gap:8px 12px;line-height:1.45}
+  .trip-summary dd {margin:0}
+  #result .trip-summary dt {font-size:.875rem}
+  .trip-summary dl>div:is(:first-child,:nth-child(2)) {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px}
+  .trip-summary dl>div:nth-child(2) {border-left:1px solid var(--rule);padding-left:10px}
+  .trip-summary dl:has(.grades)>div:nth-child(n+3) {
+    display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;
+    grid-column:1/-1;padding-top:7px;border-top:1px solid #e6e4db
+  }
+  .trip-summary .grades {
+    flex:1 1 100%;display:grid;white-space:normal;font-size:.94rem;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,8.35rem),1fr));gap:3px 8px;
+    letter-spacing:-.025em
+  }
+  .trip-summary .grades span {text-wrap:balance}
+  #result #service-notice {margin:10px 0 12px;font-size:.92rem;color:#57594a;line-height:1.55}
+  #result .booking-help {font-size:.875rem}
+  #result .following-trips {padding-block:7px;line-height:1.45}
+  .trip-summary dl>div:has(.grades) {grid-column:1/-1}
   .store-actions {justify-content:flex-start}
   .store-actions a {font-size:.95rem}
   .store-actions #motion {margin-left:auto}
@@ -187,7 +205,7 @@ header nav {margin-left:auto}
   header.wrap {padding:8px 0}
   .wrap h1 {font-size:1rem}
   .wrap .text-size {padding:5px}
-  .trip-summary dl>div:nth-child(n+3) {grid-column:1/-1}
+
   .search-line button {padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -239,16 +257,17 @@ header nav {margin-left:auto}
   #hints small {font-size:.86rem}
 }
 @media(max-width:480px) {
-  header.wrap {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:10px 0}
-  header.wrap h1 {grid-column:1;line-height:1.35}
+  header.wrap {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:10px 0 0}
+  header.wrap h1 {grid-column:1;font-size:1.3rem;line-height:1.35}
   header.wrap a {grid-column:1;flex-direction:row;justify-content:flex-start;align-items:center;font-size:.9rem}
   header.wrap .text-size {grid-column:2;grid-row:1/3;font-size:.95rem}
   header nav[aria-label="주요 메뉴"] {display:grid;grid-template-columns:repeat(4,auto);gap:4px}
   header nav[aria-label="주요 메뉴"] a {justify-content:center;text-align:center}
   .large-type header nav[aria-label="주요 메뉴"] {grid-template-columns:1fr 1fr}
   .search-line button {padding-inline:12px}
-  #hints a {align-items:flex-start;flex-direction:column;gap:2px}
+  #hints a {flex-wrap:wrap;gap:2px 8px}
   #hints small {max-width:100%;text-align:left}
+  #hints a small {font-size:.84rem}
 }
 @media(max-width:350px) {
   header nav[aria-label="주요 메뉴"] {grid-template-columns:1fr 1fr}
@@ -305,4 +324,48 @@ header nav {margin-left:auto}
   #location .copy-address + small {order:1;width:100%;margin:0}
   #location .express {order:2;width:100%;margin:8px 0 0;border-top:1px solid var(--rule);font-size:.9rem}
   #location .express summary {line-height:1.5}
+}
+
+/* 공통 하단과 작은 화면의 제목·간격 */
+.page-footer {display:flex;align-items:center;flex-wrap:wrap;column-gap:22px;color:#555949}
+.page-footer a + a {position:relative}
+.page-footer a + a::before {content:"";position:absolute;left:-11px;height:1em;border-left:1px solid var(--rule)}
+@media (max-width:760px) {
+  header:not(.wrap) {padding:8px 0;gap:5px 10px}
+  header nav[aria-label="주요 메뉴"] .outline {border:0;padding:0}
+  header:not(.wrap) .brand {font-size:1.3rem}
+  header .text-size {padding:5px 10px;font-size:.9rem}
+  #result {padding:14px 0 18px}
+  .sub-page {padding:18px 0 24px}
+  .sub-page h1 {font-size:1.75rem;line-height:1.3;margin:3px 0 16px}
+  .sub-page h2 {font-size:1.28rem;line-height:1.4}
+  .sub-page details {padding-block:5px}
+  .sub-page summary {font-size:1.05rem}
+  .sub-page details p {line-height:1.6}
+  .hero {gap:16px;padding-block:10px 16px}
+  .hero h1 {margin-bottom:14px}
+  .hero .scene {height:clamp(120px,35vw,180px)}
+  .hero .change-note + form {margin-top:12px}
+  .regions {margin-top:12px;gap:6px}
+  .regions button {letter-spacing:-.025em;padding-inline:10px}
+  .shop-heading h2 {font-size:1.25rem}
+  #shop-groups {margin:22px 0}
+  .pair.details {padding-bottom:18px;gap:8px}
+  .pair.details #leasing {
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    padding:8px 14px 14px;gap:0 6px;border:0
+  }
+  #leasing h2 {margin:0;font-size:1.2rem;line-height:1.4}
+  #leasing p {order:1;width:100%;margin:2px 0 0;color:#555949;font-size:.92rem;line-height:1.5}
+  #leasing .lease-action {
+    width:auto;min-height:44px;margin:0;padding:0;background:transparent;
+    color:var(--olive);font-size:.9rem;font-weight:600;letter-spacing:-.025em
+  }
+  #leasing .lease-action:is(:hover,:focus-visible) {text-decoration:underline}
+  footer:not(:has(.addresses)) {padding:12px 0 16px;color:#56594d;font-size:.86rem}
+  .page-footer {justify-content:center}
+  .page-footer span {flex-basis:100%;text-align:center}
+}
+@media (min-width:350px) and (max-width:650px) {
+  html:not(.large-type) .trip-summary .grades {grid-template-columns:minmax(0,1fr) minmax(0,1.17fr)}
 }
