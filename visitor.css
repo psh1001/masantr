@@ -287,3 +287,22 @@ header nav {margin-left:auto}
   #cinema:not([hidden]) {padding-left:9px;gap:6px}
   .cinema-book {padding:9px}
 }
+
+/* 휴대폰에서는 운행 문의를 제목 옆에 두고 안내 링크를 한 줄로 모읍니다. */
+@media (max-width:760px) {
+  .pair.details {padding-top:12px;gap:14px}
+  #location {display:flex;flex-wrap:wrap;align-items:center;line-height:1.45;column-gap:8px}
+  #location h2 {order:-1;margin:0 auto 0 0;font-size:1.25rem;line-height:1.4}
+  #location .location-phone {order:-1;font-size:.875rem;font-weight:600;letter-spacing:-.025em}
+  #location #address {width:100%;margin:0 0 8px;font-size:.9375rem}
+  #location .location-long {display:none}
+  #location .copy-address, #location #map, #location .location-guide a {
+    justify-content:center;min-height:44px;font-size:.875rem;letter-spacing:-.025em;white-space:nowrap
+  }
+  #location .copy-address {margin:0;padding:4px 9px}
+  #location #map, #location .location-guide {flex:1 0 auto;text-align:center;margin:0}
+  #location .location-guide a {width:100%}
+  #location .copy-address + small {order:1;width:100%;margin:0}
+  #location .express {order:2;width:100%;margin:8px 0 0;border-top:1px solid var(--rule);font-size:.9rem}
+  #location .express summary {line-height:1.5}
+}
