@@ -2,7 +2,10 @@
 for (const a of document.querySelectorAll('a[data-contact]')) {
   const key = a.dataset.contact;
   const value = operations.contacts[key];
-  if (key==='operator') a.href = 'mailto:'+value;
+  if (key==='cinema') {
+    a.hidden = !value;
+    if (value) a.href = value;
+  } else if (key==='operator') a.href = 'mailto:'+value;
   else if (key==='ticket') a.href = value;
   else if (key==='map') a.href = value+encodeURIComponent('마산고속버스터미널 양덕동');
   else {

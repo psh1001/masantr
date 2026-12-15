@@ -223,35 +223,6 @@ nav a, .terminal-line a, .store-actions a, .details a {
 #brand-list li.featured {font-size:1.32rem;font-weight:700}
 .terminal-view {container-type:inline-size}
 .terminal-view .scene {display:block}
-#cinema {
-  display:flex;align-items:center;gap:14px;margin-top:10px;padding-left:20px;
-  color:#fff9ec;background:linear-gradient(110deg,#682632,#93343a);
-  border-radius:6px;text-decoration:none;overflow:hidden;
-  transition:box-shadow .2s,filter .2s
-}
-#cinema .reel {flex:none;color:#f4d4a5}
-.cinema-name {padding:12px 0;font-weight:700;font-size:1.22rem;letter-spacing:-.045em;line-height:1.35}
-.cinema-book {
-  display:flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;
-  margin-left:auto;padding:10px 22px;position:relative;white-space:nowrap;
-  border-left:1px dashed #eab7a6;background:#54101d33;font-size:.96rem;font-weight:600
-}
-.cinema-book::before,.cinema-book::after {
-  content:"";position:absolute;left:-7px;top:-7px;width:13px;height:13px;border-radius:50%;background:var(--paper)
-}
-.cinema-book::after {top:auto;bottom:-7px}
-#cinema:hover,#cinema:focus-visible {filter:brightness(1.09);box-shadow:0 4px 12px #4f192325}
-#cinema:focus-visible {outline:3px solid #622631;outline-offset:3px}
-@container (max-width:420px) {
-  #cinema {padding-left:12px;gap:8px}
-  #cinema .reel {width:30px}
-  .cinema-name {font-size:1.05rem}
-  .cinema-book {padding:10px 12px;font-size:.88rem;gap:5px}
-}
-@container (max-width:19rem) {
-  #cinema .reel {display:none}
-  .cinema-book {padding:8px}
-}
 .store-actions a:hover {text-decoration:underline}
 .store-actions #shop-location {font-weight:600}
 .shop-lease,.lease-contact,#leasing {background:#efede1;padding:clamp(18px,3vw,32px);align-self:start}

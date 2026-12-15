@@ -255,3 +255,35 @@ header nav {margin-left:auto}
   .search-line {flex-wrap:wrap;gap:6px}
   .search-line button {width:100%}
 }
+
+/* 출발지 선택 화면과 합성동의 영화 예매 링크 */
+#cinema:not([hidden]) {
+  display:flex;align-items:center;gap:10px;min-height:48px;padding-left:18px;
+  color:#fff9ec;background:linear-gradient(110deg,#682632,#93343a);
+  border-radius:6px;text-decoration:none;overflow:hidden;
+  transition:box-shadow .2s,filter .2s
+}
+.terminal-view #cinema {margin-top:10px}
+#cinema .cinema-logo {width:158px;min-width:0;height:auto;display:block}
+.cinema-name {flex:none;font-weight:700;font-size:1.08rem;letter-spacing:-.045em;line-height:1.35}
+.cinema-book {
+  display:flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;
+  margin-left:auto;padding:10px 18px;position:relative;white-space:nowrap;
+  border-left:1px dashed #eab7a6;background:#54101d33;font-size:.96rem;font-weight:600
+}
+.cinema-book::before,.cinema-book::after {
+  content:"";position:absolute;left:-7px;top:-7px;width:13px;height:13px;border-radius:50%;background:var(--paper, #f8f6ef)
+}
+.cinema-book::after {top:auto;bottom:-7px}
+#cinema:hover,#cinema:focus-visible {filter:brightness(1.09);box-shadow:0 4px 12px #4f192325}
+#cinema:focus-visible {outline:3px solid #622631;outline-offset:3px}
+@container (max-width:420px) {
+  #cinema:not([hidden]) {padding-left:12px;gap:8px}
+  #cinema .cinema-logo {width:142px}
+  .cinema-name {font-size:1rem}
+  .cinema-book {padding:10px 12px;font-size:.9rem;gap:5px}
+}
+@container (max-width:19rem) {
+  #cinema:not([hidden]) {padding-left:9px;gap:6px}
+  .cinema-book {padding:9px}
+}
